@@ -9,7 +9,7 @@ ls -A ~
 ## Hooking it up
 
 sudo nix-channel --add \
-    https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz \
+    https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz \
     home-manager
 sudo nix-channel --update
 sudo nix-channel --list

@@ -39,5 +39,5 @@
     randomEncryption.enable = true;
   }];
 
-  system.stateVersion = "26.05";  # (already present) — will never change again — see the box
+  system.stateVersion = "26.11";  # (already present) — will never change again — see the box
 }

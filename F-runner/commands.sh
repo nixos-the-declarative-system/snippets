@@ -61,7 +61,7 @@ nixos-rebuild switch --flake /etc/nixos#showcase \
 sops secrets/jury.yaml
 
 git add secrets/jury.yaml
-git commit -m "the registration token enters jury's vault"
+git commit -m "the runners' tokens enter jury's vault"
 
 
 ## Enrolling jury
@@ -73,9 +73,9 @@ nixos-rebuild switch --flake /etc/nixos#jury \
     --target-host camille@jury --sudo --ask-sudo-password
 
 # — prompt camille@jury$
-systemctl list-units 'gitea-runner*'
+systemctl list-units 'forgejo-runner*'
 
-journalctl -u gitea-runner-jury -n 15
+journalctl -u forgejo-runner-jury -n 15
 
 
 ## The first verdict

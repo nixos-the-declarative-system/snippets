@@ -25,27 +25,27 @@ ls -l result/iso
 # — prompt host$
 virsh net-dhcp-leases default
 
-scp camille@192.168.122.33:/etc/nixos/result/iso/nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso .
+scp camille@192.168.122.33:/etc/nixos/result/iso/nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso .
 
-rm nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso
+rm nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso
 
 lsblk
 
 # ⚠ CAUTION (book): dd writes wherever you point it
-sudo dd if=nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso \
+sudo dd if=nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso \
     of=/dev/sdi bs=4M status=progress conv=fsync
 
 
 ## The reconnaissance flight
 
 # — prompt host$
-sha256sum nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso
+sha256sum nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso
 # — prompt workshop$
-sha256sum result/iso/nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso
+sha256sum result/iso/nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso
 
 # — prompt host$
-sudo cmp -n "$(stat -c %s nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso)" \
-    nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso /dev/sdi && echo "stick matches"
+sudo cmp -n "$(stat -c %s nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso)" \
+    nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso /dev/sdi && echo "stick matches"
 
 # — prompt [root@rescue:~]#
 lsblk

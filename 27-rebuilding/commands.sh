@@ -109,7 +109,13 @@ ssh -t camille@showcase sudo restic-daily snapshots
 ## The rebirth
 
 # — prompt host$
-virsh net-edit default
+virsh net-update default add ip-dhcp-host \
+    "<host mac='52:54:00:…' name='showcase' ip='192.168.122.97'/>" \
+    --live --config
+
+# if the dead machine still holds its lease (errata, E15):
+virsh net-dhcp-leases default
+sudo dhcp_release virbr0 192.168.122.97 52:54:00:…
 
 # — prompt workshop$
 nix run github:nix-community/nixos-anywhere -- \

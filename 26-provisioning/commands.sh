@@ -63,7 +63,9 @@ ssh camille@192.168.122.41 nixos-rebuild list-generations
 ## The server at the end of the world
 
 # — prompt host$
-virsh net-edit default
+virsh net-update default add ip-dhcp-host \
+    "<host mac='52:54:00:…' name='granite' ip='192.168.122.62'/>" \
+    --live --config
 
 virsh snapshot-create-as granite delivery
 

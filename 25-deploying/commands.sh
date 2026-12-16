@@ -10,7 +10,7 @@
 nixos-rebuild switch --flake /etc/nixos#showcase \
     --target-host camille@showcase --sudo --ask-sudo-password
 
-nix key generate-secret --key-name workshop-1 > /tmp/workshop-1.secret
+(umask 077; nix key generate-secret --key-name workshop-1 > /tmp/workshop-1.secret)
 nix key convert-secret-to-public < /tmp/workshop-1.secret
 
 nix shell nixpkgs#sops

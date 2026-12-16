@@ -118,6 +118,12 @@ git commit -am "showcase: the vendor's agent watches over the forge"
 nixos-rebuild switch --flake /etc/nixos#showcase \
     --target-host camille@showcase --sudo --ask-sudo-password
 
+# if this deployment is refused, "lacks a signature" (26.11 update, chapter 31):
+sudo nix store sign --recursive --key-file /run/secrets/nix/signing-key $(nix build \
+    --no-link --print-out-paths /etc/nixos#nixosConfigurations.showcase.config.system.build.toplevel)
+nixos-rebuild switch --flake /etc/nixos#showcase \
+    --target-host camille@showcase --sudo --ask-sudo-password
+
 # — prompt showcase$
 systemctl status podman-sentinelle
 
